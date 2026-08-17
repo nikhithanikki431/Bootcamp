@@ -1,0 +1,62 @@
+if static main method belongs to local with class name.
+no static new keyword belongs to heap memory calls using obj.property name(instant properties)
+
+static will settle in method area
+heap memory
+
+Runnable: (main method)
+interface 2 methods 
+
+public it is open method using in class name.
+
+method area will be building block of entire.
+
+java is interpreter.
+
+javadoc filename.java==creates a file (html)
+
+@since
+
+Types of methods:
+
+1.static and non static
+2.private,public,protected
+3.abstract and final
+
+we can depict in the program.
+
+encapsulation: whole property as 1 unit(binding)
+
+Data abstraction:  
+properties all private
+methods all public
+
+accessor(getter)user will write
+mutator(setter)
+
+Entity: which have pure get and set
+
+business logic class
+
+main class(presentation) 
+
+MVC:
+model=entity  
+view=presentation 
+controller=addition controller,logic
+
+
+1.factorial of a given number using MVC
+2.reverse of factorial
+
+constructor:
+it is a method
+called automatically when memory is allocated.
+having same name as the class
+no explicit constructor is defined
+not static
+not final
+constructor can be overloaded.
+
+
+method overloading:

@@ -1,0 +1,101 @@
+Structure of java??
+ 
+ 	package declaration
+ 	import package
+ 	interface declaration
+ 	user-defined class
+ 	{
+ 	 	methods and data
+ 	}
+ 	Main class{
+ 		main method(){
+ 		}
+ 	}
+
+
+
+
+Tokens:
+ 		Datatypes:
+
+
+Hungarian coding style
+(starting with capital)
+
+
+system :
+1.in
+2.out
+3.error
+
+
+
+Operators:
+
+ 		i++     --i
+ 		> < >= <= != ==
+ 		&& || !
+
+
+logical operator:
+if 1 true all executed
+ 		if 1 false remaining ignored
+this called shot circuit.
+
+ 	a=10;
+
+ 	s.o.p(a >10 && a++>12);
+ 
+ 	s.o.p(a)
+
+inside java (character=2 bytes)
+
+ ASCII: 97-122
+
+input output operations:
+
+1.stream data
+
+2.byte data
+
+
+java.io package
+
+InputStreamReader (1.4)
+
+...(variable length argument) example of method overloading.
+
+
+stream(flow of characters)
+
+
+cotlin         java
+ 
+
+
+Wrapper class:(equivalent data types)
+
+Integer       int
+Float         float
+Double        double
+Short         short
+Byte          byte
+Long          long
+Character     char
+Boolean       boo
+
+
+commandline:
+
+scanner:
+
+InputStreamReader:
+
+BufferedReader:
+
+Random class:
+ 
+
+autoboxing: datatype to wrapper class
+
+unboxing: viceversa of autoboxing

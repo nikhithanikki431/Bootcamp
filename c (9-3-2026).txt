@@ -1,0 +1,16 @@
+continue:
+when continue is executed the controller is jumps to the nxt iteration .
+so that the statements after the continue will not be executed
+
+function:
+function is a block of statement that performs a specific function.(stored in libraries)
+1.pre-defined (are already built in c library)
+2.user-defined (created by user)
+	we require 3 things
+	1.function prototype--it provides information about the function name & details
+	2.function call(calling function)--we execute the code we required this function call
+	3.actual function/function definition---consists of block of code(called function)
+
+prototype and actual function should be same.
+
+l,b,a are the local variables of triangle.

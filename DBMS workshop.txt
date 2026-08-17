@@ -1,0 +1,507 @@
+How to connect?
+
+ connect
+Enter user-name: system
+Enter password:
+Connected.
+SQL> create table BITSCLG (name number(5),hno char(10));
+
+Table created.
+
+====================================================
+
+1.create-----create table
+
+2.alter----add column to a table(add)
+ alter table BITSCLG add(email varchar(20));
+
+3.drop-----alter+drop--to drop a column
+ alter table BITSCLG drop(email);
+
+4.flashback-------inorder to bring the dropped table
+ flashback table bits to before drop;
+
+5.purge------to drop table permanently
+  drop table bits purge;
+
+6.truncate-----to delete data
+
+7.comment-------to display bits as good
+ comment on table bits is 'good';
+
+=========================================================================
+
+create table tablename(column datatype(length));
+create table TASK(mno number(10));
+create table BITSCLG name number,hno char
+Describe BITSCLG-----to show the table
+
+alter+modify----to modify
+ alter table BITSCLG modify(name char(20));
+ modify(to change the datatype)
+
+alter+rename----to change the name
+  alter table BITSCLG rename to BITS;
+
+to rename the column name----alter table BITS rename column name to Sname;
+to drop the table---- drop table BITS;
+
+======================================================================================
+
+ connect
+Enter user-name: hr
+Enter password:
+ERROR:
+ORA-28000: the account is locked
+Warning: You are no longer connected to ORACLE.
+
+to unlock the hr(username)----alter user hr identified by hr account unlock;
+it will connect to the hr account
+
+===============================================================================================
+
+flashback-------inorder to bring the dropped table
+  flashback table bits to before drop;
+
+================================================================================================
+
+drop table bits purge;
+Table dropped.
+flashback table bits to before drop;
+flashback table bits to before drop
+*
+ERROR at line 1:
+ORA-38305: object not in RECYCLE BIN
+
+comment on table bits is 'good';
+
+============================================================
+
+creation of username:
+ create user nicky identified by swapna;
+ User created.
+ alter user nicky identified by nicky account unlock;
+ User altered.
+ grant all privileges to nicky;
+ Grant succeeded.
+
+=======================================================
+
+connect
+Enter user-name: nicky
+Enter password:
+Connected.
+SQL> create table bitsclg(name char(20),hno number(20));
+
+Table created.
+
+====================================================================
+
+2.DML
+DATA MANIPULATION LANGUAGE:
+1.insert
+2.update
+3.delete
+
+========================================
+
+insert can be done in 4 ways
+1.without specifying column name
+	insert into bitsclg('adhithi','5235');
+2.with specifying 
+3.multiple rows
+4.multiple tables
+
+=========================================================
+
+how to insert multiple rows at a time in a single table
+insert all into bitsclg values('Rohith','525')
+into bitsclg values('varun','511')
+into bitsclg values('srujan','553')
+
+select * from bitsclg;
+
+NAME                        HNO
+-------------------- ----------
+adhithi                    5235
+prabhu                     5230
+vasv                       5231
+sindhu                      526
+bharu                       514
+nicky
+Rohith                      525
+varun                       511
+srujan                      553
+
+====================================================
+
+how to store data in multiple tables:
+   create table bits1(name char(20));
+insert all into bitsclg values('bunty','549')
+into bits1 values('vinay','543')
+select * from dual;
+
+update bitsclg set name='wefg' where name='vinay';
+where vinay is replaced with wefg in the bits1 table
+
+truncate table bits1;
+ Table truncated.
+
+delete from bitsclg where name='nicky';
+
+=========================================================
+
+TCL(Transaction Control Language):
+
+1.commit---permanent storing of data
+2.rollback---deleted data inorder to dont perform that operation.
+3.savepoint---
+
+========================================================
+
+DQL(Data query/retrieval language):
+
+select
+
+===================================================
+
+DCL(DATA CONTROL LANGUAGE):
+1.grant
+2.revoke
+
+======================================================
+
+FUNCTIONS: when we change the data to know how it looks.
+			Types:
+1.single row---lowercase to uppercase(if we take n no.of inputs we get n no.of outputs)/avg % of data.
+
+lowercase values can be converted into uppercase
+ 1.case manipulation function
+   select upper ('nicky') from dual;
+
+	UPPER
+	-----
+	NICKY
+
+ 2.lower case
+   select lower ('nicky') from dual;
+
+	LOWER
+	-----
+	nicky
+
+ 3.initcap
+   intial letter is capital
+   remaining is smaller
+    select initcap ('nicky') from dual;
+
+	INITC
+	-----
+	Nicky
+
+2.multi row/aggregrate---(if we take n no.of rows as inputs we get only single row output)
+
+=======================================================
+
+CHARACTER MANIPULATION FUNCTIONS:
+
+1.concatination: 
+ b nikhitha---bnikhitha
+	select concat('b','nikhitha')from dual;
+	select ('b'||'nikhitha')from dual
+	select concat(first_name,last_name) from employee;
+
+2.length:   
+	select length('nicky')from dual;
+	select length(first_name)from employee;
+
+
+select length(concat('b','nikhitha'))from dual;
+
+LENGTH(CONCAT('B','NIKHITHA'))
+------------------------------
+                             9
+
+***********===========================================**********
+
+               DAY-2:
+
+SUBSTRING:
+	to retrieve the data we use select
+
+select substr('nicky',2,3) from dual;
+	
+SUB
+---
+ick
+
+select substr(first_name,3,4) from employees;
+
+================================================================
+
+PADDING:
+	Types:
+
+1.left side padding-------(lpad)*****nicky
+2.right side padding-------(rpad)nicky*****
+
+select rpad('nicky',10,'*') from dual;
+
+	RPAD('NICK
+	----------
+	nicky*****
+
+select lpad('nicky',10,'*') from dual;
+
+	LPAD('NICK
+	----------
+	*****nicky
+
+=======================================================
+
+select lpad(substr('1234567890',8,3),10,'*') from dual;
+
+	LPAD(SUBST
+	----------
+	*******890
+
+ select rpad(substr('1234567890',8,3),10,'*') from dual;
+
+	RPAD(SUBST
+	----------
+	890*******
+
+ select lpad(rpad('nicky',9,'*'),13,'*') from dual;
+
+	LPAD(RPAD('NI
+	-------------
+	****nicky****
+
+ select lpad(substr('nickyy',1,3),7,'*')||rpad(substr('nickyy',4,3),7,'*') from dual;
+
+		LPAD(SUBSTR('N
+		--------------
+		****nickyy****
+
+========================================================
+
+Instring: To find the position of the character
+	
+select instr('nickay','a')from dual;
+		
+	INSTR('NICKAY','A')
+	-------------------
+                  5
+
+ select replace('nickay','a','y')from dual;
+
+	REPLAC
+	------
+	nickyy
+ 
+select replace(first_name,'a','s')from employees;
+
+select regexp_replace('nickaay','a','y',1,1) from dual;
+
+	REGEXP_
+	-------
+	nickyay
+
+select lpad(regexp_replace(substr('nickay',1,3),'a','y',1,1),7,'*')||rpad(substr('nicky',4,3),7,'*') from dual;
+
+	LPAD(REGEXP_RE
+	--------------
+	****nicky*****
+
+======================================================
+
+
+select trim (trailing 'a' from'abcda')from dual;
+
+	TRIM
+	----
+	abcd
+
+select trim (leading 'a' from'abcda')from dual;
+
+	TRIM
+	----
+	bcda
+
+select trim (both 'a' from'abcda')from dual;
+
+	TRI
+	---
+	bcd
+
+=======================================================
+
+1.round-------roundup value after decimal
+
+select round(34.5) from dual;
+	ROUND(34.5)
+	-----------
+         35
+
+2.trunc------to remove decimal after specifying certain value
+select trunc(34.5674,2) from dual;
+
+	TRUNC(34.5674,2)
+	----------------
+           34.56
+
+3.mod----shows the remainder
+select mod(3,2) from dual;
+
+  	MOD(3,2)
+	----------
+         1
+
+================================================
+
+DATE FUNCTIONS:
+		
+1.add months
+2.next day
+3.last day
+4.round
+5.trunc
+6.months between
+
+1.select add_months(sysdate,3) from dual;
+
+	ADD_MONTH
+	---------
+	27-MAY-26
+
+select add_months(hire_date,4)from employees;
+
+select first_name,add_months(hire_date,4) from employees;
+
+select first_name,hire_date,add_months(hire_date,4) from employees;
+
+select first_name,hire_date,add_months(hire_date,4) where emp_id<200 from employees;
+
+
+2.select next_day(sysdate,'friday')from dual;
+
+	NEXT_DAY(
+	---------
+	06-MAR-26
+	
+select next_day(hire_date,'friday')from employees;
+
+
+3.select last_day(sysdate) from dual;
+
+	LAST_DAY(
+	---------
+	28-FEB-26
+
+select last_day(hire_date) from employees;
+
+
+4.select round(sysdate)from dual;
+
+	ROUND(SYS
+	---------
+	28-FEB-26
+
+select round(hire_date,'month')from employees;
+
+select round(sysdate,'year')from dual;
+
+	ROUND(SYS
+	---------
+	01-JAN-26
+
+select round(sysdate,'year')from employees;
+
+select round(sysdate,'month') from dual;
+
+	ROUND(SYS
+	---------
+	01-MAR-26
+
+
+5.select trunc(sysdate)from dual;
+	
+	TRUNC(SYS
+	---------
+	27-FEB-26
+
+select trunc(sysdate,'month')from dual;
+
+	TRUNC(SYS
+	---------
+	01-FEB-26
+
+select trunc(sysdate,'year')from dual;
+
+	TRUNC(SYS
+	---------
+	01-JAN-26
+
+select trunc(sysdate)from employees;
+
+select trunc(sysdate,'month')from employees;
+
+select trunc(sysdate,'year')from employees;
+
+6.select months_between(sysdate,hire_date) from employees;
+ 
+select employee_id,first_name,months_between(sysdate,hire_date)from employees;
+
+===============================================================
+
+CONVERSION FUNCTION:
+
+select to_char(sysdate,'dd-mm-yyyy') from dual;
+
+	TO_CHAR(SY
+	----------
+	27-02-2026
+
+select to_char(sysdate,'dd-month-yyyy') from dual;
+	
+	TO_CHAR(SYSDATE,'DD-MONTH-YYYY')
+	------------------------------------
+	27-february -2026
+
+select to_char(sysdate,'dd-month-year') from dual;
+
+	TO_CHAR(SYSDATE,'DD-MONTH-YEAR')
+	--------------------------------------
+	27-february -twenty twenty-six
+
+select to_char(sysdate,'ddth-month-year,day')from dual;
+
+	TO_CHAR(SYSDATE,'DDTH-MONTH-YEAR,DAY')
+	---------------------------------------
+	27th-february -twenty twenty-six,friday
+
+select to_char(sysdate,'ddth-month-year,day,hh:mi:ss')from dual;
+
+	TO_CHAR(SYSDATE,'DDTH-MONTH-	YEAR,DAY,HH:MI:SS')
+	---------------------------------
+	27th-february -twenty twenty-	six,friday   ,12:47:33
+
+select to_char(sysdate,'ddth-month-year,day,hh24:mi:ss')from dual;
+
+	TO_CHAR(SYSDATE,'DDTH-MONTH-	YEAR,DAY,HH24:MI:SS')
+	--------------------------------
+	27th-february -twenty twenty-	six,friday   ,12:48:49
+
+select to_char(sysdate,'ddth-month-year,day,hh24:mi:ss am')from dual;
+
+	TO_CHAR(SYSDATE,'DDTH-MONTH-	YEAR,DAY,HH24:MI:SSAM')
+	-----------------------------------
+	27th-february -twenty twenty-	six,friday   ,12:50:18 pm
+
+
+
+
+
+
+
+

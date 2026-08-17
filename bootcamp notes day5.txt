@@ -1,0 +1,70 @@
+polymorphism:
+
+compile time polymorphism: signature is compiled in compile time(method overloading)
+method names are same and method are same ,signature is diff.
+
+signature:
+1.return type
+2.no.of arguments
+3.types of arguments
+
+run time polymorphism(method overriding)
+all are same in depict of in inheritance.
+
+inheritance: code reusability
+memory reduced by creating less objects
+hierarchy
+
+early binding executes fast
+1.late binding executes slow if having multiple methods.
+2.overriding
+3.resolve overriding  
+   	a. super(2 properties)
+	b. leaving that class    
+		concrete methods(definition part)may having overriding
+		non concrete (no definition part)no code,no overriding  
+
+
+Abstract(method with no body)
+abstract class(only having abstract methods called pure abstract class)
+a. concrete
+b. non concrete
+	
+Ambiguity(confusion) same method and same signature 
+virtual(a method is exempted (sacrificing)) introduced in c 
+
+Inheritance(virtual class & not having body) 
+	1.single
+	2.multilevel
+	3.hybrid
+	4.hierarichal
+	5.multiple
+
+Advantage: 
+
+
+placeholder: o declare 
+
+package scope: identifies similar files and links.
+
+
+
+
+1.open Xaamp
+2.click on MySQL and apache
+3.mysql(admin)
+4.enter password as nicky
+5.mysql>>>> new
+6.create db >>> testdb(name) >>>> create
+7.table name >>> emp >>> enter no.of columns >>>> create
+8.name columns (emp id,emp name)
+9.save >>> create
+10.table is created
+
+
+
+
+
+
+
+

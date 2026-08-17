@@ -1,0 +1,17 @@
+control statements:
+
+	1.Intialization
+		do{
+			statements
+			incre/decre
+
+	2.Condition
+
+	3.Increment/Decrement
+
+
+Arrays:
+
+while loop(pre-conditional state)
+
+null(no) statement
